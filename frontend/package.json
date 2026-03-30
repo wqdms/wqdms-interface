@@ -1,0 +1,34 @@
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 8080",
+    "build": "vite build --outDir /app/src/wqdms/dashboard/templates/dashboard --emptyOutDir",
+    "preview": "vite preview",
+    "test:e2e": "start-server-and-test preview http://localhost:4173 'cypress run --e2e'",
+    "test:e2e:dev": "start-server-and-test 'vite dev --port 4173' http://localhost:4173 'cypress open --e2e'",
+    "format": "prettier --write --experimental-cli src/"
+  },
+  "dependencies": {
+    "@knadh/oat": "^0.5.1",
+    "axios": "^1.13.6",
+    "leaflet": "^1.9.4",
+    "pinia": "^3.0.4",
+    "pinia-orm": "^1.10.2",
+    "vue": "^3.5.29",
+    "vue-router": "^5.0.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.4",
+    "@vitejs/plugin-vue-jsx": "^5.1.4",
+    "prettier": "3.8.1",
+    "start-server-and-test": "^2.1.5",
+    "vite": "^7.3.1",
+    "vite-plugin-vue-devtools": "^8.0.6"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

@@ -56,6 +56,15 @@ dependencies = [
   "django-import-export[all]>=4.4.0",
   "django-lifecycle>=1.2.7",
   "debugpy>=1.8.20",
+  "whitenoise>=6.12.0",
+  "rdflib",
+  "matplotlib",
+  "numpy",
+  "jupyterlab",
+  "ipywidgets",
+  "geopandas",
+  "pandera",
+  "saqc",
 ]
 urls.Changelog = "https://github.com/wqdms/wqdms-interface/blob/main/CHANGELOG.rst"
 urls.Repository = "https://github.com/wqdms/wqdms-interface"

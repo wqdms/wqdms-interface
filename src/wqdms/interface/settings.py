@@ -1,16 +1,43 @@
 from pathlib import Path
 from datetime import timedelta
 from os import getenv
+from corsheaders.defaults import default_methods, default_headers
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "django-insecure-ikb3ow6j856g7tue7a1#sy)*(onocx-#@kh)e7xv6hi8vv=7b1"
 
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
+SERVICE_URL = getenv("DJANGO_CSRF_TRUSTED_ORIGIN_SERVER", "http://localhost")
+SERVER_PORT = getenv("DJANGO_SERVER_PORT", 8000)
+CORS_ALLOW_METHODS = (
+    *default_methods,
+    "POKE",
+)
+CORS_ORIGIN_ALLOW_ALL = True
+# CORS_ORIGIN_REGEX_WHITELIST = [""]
+# CORS_ORIGIN_WHITELIST = []
+CORS_ALLOW_HEADERS = [*default_headers]
+CSRF_TRUSTED_ORIGINS = [
+    "http://127.0.0.1",
+    "http://0.0.0.0",
+    SERVICE_URL,
+    # "http://0.0.0.0:8002",
+    # "http://localhost:8002",
+    "http://localhost:8888",
+    "http://192.168.179.3",
+    "http://192.168.179.3:8888",
+]
+# for svc in [i for i in environ if i.startswith("SVC_HOST")]:
+#     CSRF_TRUSTED_ORIGINS.append("https://"+getenv(svc,"bastion.local"))
+CORS_ALLOWED_ORIGINS = CSRF_TRUSTED_ORIGINS
+X_FRAME_OPTIONS = "SAMEORIGIN"
+# Application definition
 
 INSTALLED_APPS = [
+    "whitenoise",
     "corsheaders",
     "django.contrib.admin",
     "django.contrib.auth",
@@ -26,10 +53,12 @@ INSTALLED_APPS = [
     "drf_spectacular_sidecar",
     "import_export",
     "wqdms.dashboard",
+    "wqdms.interactive",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -43,7 +72,7 @@ ROOT_URLCONF = "interface.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "dashboard/templates/"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -90,7 +119,9 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "static"
-
+STATICFILES_DIRS = [
+    BASE_DIR / "dashboard/templates",
+]
 
 REST_FRAMEWORK = {
     "PAGE_SIZE": 10,
@@ -185,3 +216,28 @@ ALLOWED_UPLOAD_EXTENSIONS = [
 ]
 
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5242880 * 2  # 10 MB
+
+
+webpath = getenv("JUPYTER_WEBPATH", "")
+port = getenv("JUPYTER_PORT", "8001")
+NOTEBOOK_ARGUMENTS = [
+    "--ip",
+    "0.0.0.0",
+    "--port",
+    port,
+    "--notebook-dir",
+    f"{BASE_DIR/'interactive'}",
+    "--autoreload",
+    "--allow-root",
+    "--no-browser",
+    f"--ServerApp.token={getenv("JUPYTER_TOKEN", "token1234")}",
+    f"--NotebookApp.default_url='/{webpath}'",
+    f"--ServerApp.base_url='/{webpath}'",
+    f"--JupyterHub.bind_url=f'{SERVICE_URL}:{port}'",
+]
+
+SHELL_PLUS_POST_IMPORTS = [
+    # Define a helper function available in the shell
+    # 'from terminal.questionnaire import run;from terminal import questionnaire as qn',
+    # 'from terminal import help as wqdms_help;'
+]

@@ -25,4 +25,7 @@ urlpatterns = [
     path("api/dashboard/", include("dashboard.urls")),
     path("api/jwt/", include("interface.routes.jwt")),
     path("api/", include("interface.routes.swagger")),
+    path("api/", include("interactive.urls")),
+    path("ui/", include("dashboard.routes.web")),
+    path("", include("dashboard.routes.web")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

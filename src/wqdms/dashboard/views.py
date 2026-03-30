@@ -22,6 +22,12 @@ class AppendixFileRenderer(renderers.MultiPartRenderer):
         return ""
 
 
+class DashboardRenderer(renderers.BrowsableAPIRenderer):
+    template = "app.html"
+    media_type = "text/html"
+    fromat = "html"
+
+
 def set_filterset_fields_exclude(serializer_class):
     fields = [
         "JSONField",
@@ -149,3 +155,14 @@ class DocumentViewset(MetaViewset):
     serializer_class = serializers.DocumentSerializer
     filterset_fields = set_filterset_fields_exclude(serializer_class)
     search_fields = filterset_fields + ["id"]
+
+
+class PanelViewset(MetaViewset):
+    serializer_class = serializers.PanelSerializer
+    filterset_fields = set_filterset_fields_exclude(serializer_class)
+    search_fields = filterset_fields + ["id"]
+    renderer_classes = [
+        DashboardRenderer,
+        renderers.BrowsableAPIRenderer,
+        renderers.JSONRenderer,
+    ]

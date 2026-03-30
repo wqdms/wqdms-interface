@@ -76,3 +76,9 @@ class DocumentSerializer(MetaModelSerializer):
     class Meta:
         model = models.Document
         fields = "__all__"
+
+
+class PanelSerializer(MetaModelSerializer):
+    class Meta:
+        model = models.Panel
+        fields = "__all__"

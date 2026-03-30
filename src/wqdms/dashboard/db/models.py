@@ -19,3 +19,7 @@ class Report(core.Report):
 
 class WaterQualityDataSet(core.WaterQualityDataSet):
     pass
+
+
+class Panel(core.Panel):
+    pass
